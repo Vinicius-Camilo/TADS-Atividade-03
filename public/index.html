@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard em Tempo Real - Socket.IO</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Dashboard em Tempo Real</h1>
+            <p class="subtitle">Monitoramento de usuários e rooms com Socket.IO</p>
+        </header>
+
+        <!-- Formulário de entrada -->
+        <div class="join-section" id="joinSection">
+            <div class="card">
+                <h2>👋 Entre no Dashboard</h2>
+                <form id="joinForm">
+                    <div class="form-group">
+                        <label for="username">Seu nome:</label>
+                        <input type="text" id="username" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Escolha uma room:</label>
+                        <select id="room" required>
+                            <option value="">Selecione uma room</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard principal -->
+        <div class="dashboard" id="dashboard" style="display: none;">
+            <!-- Informações do usuário -->
+            <div class="user-info">
+                <span>👤 <strong id="currentUsername"></strong></span>
+                <span>📍 Room: <strong id="currentRoom"></strong></span>
+                <button id="changeRoomBtn" class="btn-secondary">Trocar Room</button>
+            </div>
+
+            <!-- Cards de estatísticas -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>Usuários Online</h3>
+                        <p class="stat-value" id="totalUsers">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card secondary">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <h3>Room Mais Popular</h3>
+                        <p class="stat-value" id="popularRoom">-</p>
+                        <p class="stat-subtitle" id="popularRoomCount">0 usuários</p>
+                    </div>
+                </div>
+
+                <div class="stat-card success">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-content">
+                        <h3>Última Atualização</h3>
+                        <p class="stat-value small" id="lastUpdate">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ranking de Rooms -->
+            <div class="card">
+                <h2>🏅 Ranking de Rooms</h2>
+                <div class="ranking-container" id="rankingContainer">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Gráfico em Tempo Real -->
+            <div class="card">
+                <h2>📈 Gráfico de Distribuição</h2>
+                <canvas id="roomsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Atividade 03 - Painel em Tempo Real com Socket.IO</p>
+            <div class="connection-status">
+                Status: <span id="connectionStatus" class="status-connected">Conectado</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
