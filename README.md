@@ -243,16 +243,3 @@ Verifique se o Node.js está instalado:
 ```bash
 node --version
 ```
-
-## 👥 Autor
-
-**Atividade 03 - TADS**  
-Painel em Tempo Real com Socket.IO
-
-## 📄 Licença
-
-Este projeto é de uso educacional para a disciplina de Programação Web.
-
----
-
-**Desenvolvido com ❤️ usando Node.js, Express e Socket.IO**
